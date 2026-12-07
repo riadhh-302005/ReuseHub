@@ -1,0 +1,75 @@
+{% extends "marketplace/base.html" %}
+{% comment %}
+marketplace/templates/marketplace/item_form.html
+Purpose: Demonstrates Django ModelForm rendering, CSRF protection ({% csrf_token %}),
+and server-side validation error display.
+{% endcomment %}
+
+{% block title %}List an Item — ReuseHub{% endblock %}
+
+{% block extra_css %}
+<style>
+    .form-card {
+        background: #ffffff;
+        padding: 28px;
+        border-radius: 18px;
+        border: 1px solid #e5e7eb;
+        max-width: 640px;
+        margin: 0 auto;
+    }
+    .form-group { margin-bottom: 16px; }
+    .form-group label {
+        display: block;
+        font-weight: 600;
+        margin-bottom: 6px;
+        color: #1b4332;
+    }
+    .form-group input, .form-group select, .form-group textarea {
+        width: 100%;
+        padding: 10px 12px;
+        border: 1px solid #d1d5db;
+        border-radius: 10px;
+        font-size: 0.95rem;
+    }
+    .error-list {
+        color: #b91c1c;
+        font-size: 0.85rem;
+        margin: 4px 0 0;
+        padding-left: 18px;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="form-card">
+    <h1 style="margin-top:0; color:#1b4332;">List an Item for Reuse</h1>
+    <p style="color:#6b7280;">
+        Submitted via Django <code>ItemForm</code> using CSRF protection and the POST-Redirect-GET pattern.
+    </p>
+
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+
+        {% if form.non_field_errors %}
+            <div class="alert alert-error">{{ form.non_field_errors }}</div>
+        {% endif %}
+
+        {% for field in form %}
+            <div class="form-group">
+                <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                {{ field }}
+                {% if field.errors %}
+                    <ul class="error-list">
+                        {% for error in field.errors %}
+                            <li>{{ error }}</li>
+                        {% endfor %}
+                    </ul>
+                {% endif %}
+            </div>
+        {% endfor %}
+
+        <button type="submit" class="dtl-btn">Publish Listing</button>
+        <a href="{% url 'template_home' %}" class="dtl-btn dtl-btn-secondary">Cancel</a>
+    </form>
+</div>
+{% endblock %}

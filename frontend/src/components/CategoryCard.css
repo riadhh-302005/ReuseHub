@@ -1,0 +1,53 @@
+/**
+ * frontend/src/components/CategoryCard.css
+ * Purpose: Styles for the CategoryCard grid items on the Home page.
+ */
+
+.category-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 20px;
+  background-color: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  transition: var(--transition);
+}
+
+.category-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--sage-500);
+  box-shadow: var(--shadow-md);
+}
+
+.category-icon-wrap {
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  background-color: var(--sage-100);
+  color: var(--forest-800);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: var(--transition);
+}
+
+.category-card:hover .category-icon-wrap {
+  background-color: var(--forest-800);
+  color: var(--white);
+}
+
+.category-info h3 {
+  margin: 0 0 3px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.category-info span {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}

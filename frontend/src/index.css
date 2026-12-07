@@ -1,0 +1,249 @@
+/**
+ * frontend/src/index.css
+ * Purpose: Global design system, sustainability color palette, typography,
+ * shared button/badge styles, and responsive container utilities for ReuseHub.
+ */
+
+:root {
+  /* Primary Sustainability Palette */
+  --forest-900: #143627;
+  --forest-800: #1b4332;
+  --forest-700: #2d6a4f;
+  --sage-600: #40916c;
+  --sage-500: #52b788;
+  --sage-300: #95d5b2;
+  --sage-100: #d8f3dc;
+  --sage-50: #edf7f0;
+
+  /* Neutral Warm Surfaces */
+  --cream-100: #faf8f3;
+  --cream-200: #f3efe6;
+  --white: #ffffff;
+  --border: #e4e2da;
+
+  /* Text */
+  --text-main: #1b2420;
+  --text-muted: #5b6660;
+  --text-light: #7c8780;
+
+  /* Listing Type Accents */
+  --sell-bg: #e7f5ec;
+  --sell-text: #1b4332;
+  --donate-bg: #fff4e0;
+  --donate-text: #8a5300;
+  --exchange-bg: #e6f2ff;
+  --exchange-text: #164e87;
+
+  /* Status */
+  --danger: #b91c1c;
+  --danger-bg: #fee2e2;
+  --success: #166534;
+  --success-bg: #dcfce7;
+
+  /* Radii & Shadows */
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-pill: 999px;
+  --shadow-sm: 0 2px 8px rgba(20, 54, 39, 0.05);
+  --shadow-md: 0 10px 28px rgba(20, 54, 39, 0.08);
+  --shadow-lg: 0 18px 42px rgba(20, 54, 39, 0.12);
+  --transition: all 0.22s ease;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background-color: var(--cream-100);
+  color: var(--text-main);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, .serif-heading {
+  font-family: 'Fraunces', Georgia, serif;
+  letter-spacing: -0.02em;
+  color: var(--forest-900);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+button, input, select, textarea {
+  font-family: inherit;
+}
+
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.page-shell {
+  min-height: calc(100vh - 160px);
+  padding: 36px 0 64px;
+}
+
+/* Shared Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 22px;
+  border-radius: var(--radius-pill);
+  font-weight: 600;
+  font-size: 0.95rem;
+  border: 1.5px solid transparent;
+  cursor: pointer;
+  transition: var(--transition);
+  text-decoration: none;
+}
+
+.btn:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background-color: var(--forest-800);
+  color: var(--white);
+}
+
+.btn-primary:hover:not(:disabled) {
+  background-color: var(--forest-700);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-md);
+}
+
+.btn-secondary {
+  background-color: var(--sage-100);
+  color: var(--forest-800);
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background-color: var(--sage-300);
+  transform: translateY(-1px);
+}
+
+.btn-outline {
+  background-color: transparent;
+  color: var(--forest-800);
+  border-color: var(--forest-800);
+}
+
+.btn-outline:hover:not(:disabled) {
+  background-color: var(--forest-800);
+  color: var(--white);
+}
+
+.btn-danger {
+  background-color: var(--danger-bg);
+  color: var(--danger);
+}
+
+.btn-danger:hover:not(:disabled) {
+  background-color: var(--danger);
+  color: var(--white);
+}
+
+/* Listing Type Badges */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 12px;
+  border-radius: var(--radius-pill);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+.badge-sell {
+  background-color: var(--sell-bg);
+  color: var(--sell-text);
+}
+
+.badge-donate {
+  background-color: var(--donate-bg);
+  color: var(--donate-text);
+}
+
+.badge-exchange {
+  background-color: var(--exchange-bg);
+  color: var(--exchange-text);
+}
+
+.badge-neutral {
+  background-color: var(--cream-200);
+  color: var(--text-muted);
+}
+
+/* Feedback Alerts */
+.feedback-banner {
+  padding: 13px 18px;
+  border-radius: var(--radius-md);
+  font-weight: 500;
+  font-size: 0.94rem;
+  margin-bottom: 20px;
+  border: 1px solid transparent;
+}
+
+.feedback-success {
+  background-color: var(--success-bg);
+  color: var(--success);
+  border-color: #bbf7d0;
+}
+
+.feedback-error {
+  background-color: var(--danger-bg);
+  color: var(--danger);
+  border-color: #fecaca;
+}
+
+/* Loading & Empty States */
+.state-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 48px 24px;
+  text-align: center;
+  box-shadow: var(--shadow-sm);
+}
+
+.state-card h3 {
+  margin: 12px 0 8px;
+  font-size: 1.35rem;
+}
+
+.state-card p {
+  margin: 0 auto 20px;
+  max-width: 440px;
+  color: var(--text-muted);
+}
+
+@media (max-width: 768px) {
+  .container {
+    padding: 0 16px;
+  }
+
+  .page-shell {
+    padding: 24px 0 48px;
+  }
+}

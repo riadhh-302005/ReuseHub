@@ -1,0 +1,121 @@
+{% extends "marketplace/base.html" %}
+{% comment %}
+marketplace/templates/marketplace/home.html
+Purpose: Demonstrates Django Template Language features:
+- Template inheritance ({% extends %}, {% block %})
+- Template variables ({{ total_items }}, {{ site_tagline }})
+- For loops ({% for item in recent_items %}) with {% empty %}
+- If-else conditions ({% if item.listing_type == 'Sell' %})
+- Template tags ({% url %})
+{% endcomment %}
+
+{% block title %}ReuseHub — Django Template Home{% endblock %}
+
+{% block extra_css %}
+<style>
+    .hero-box {
+        background: linear-gradient(135deg, #1b4332, #2d6a4f);
+        color: #ffffff;
+        padding: 36px;
+        border-radius: 20px;
+        margin-bottom: 28px;
+    }
+    .hero-box h1 { margin-top: 0; font-size: 2rem; }
+    .stats-row {
+        display: flex;
+        gap: 16px;
+        flex-wrap: wrap;
+        margin-top: 20px;
+    }
+    .stat-pill {
+        background: rgba(255, 255, 255, 0.14);
+        padding: 10px 16px;
+        border-radius: 12px;
+        font-weight: 600;
+    }
+    .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+        gap: 20px;
+    }
+    .card {
+        background: #ffffff;
+        border-radius: 16px;
+        overflow: hidden;
+        border: 1px solid #e5e7eb;
+        display: flex;
+        flex-direction: column;
+    }
+    .card img {
+        width: 100%;
+        height: 190px;
+        object-fit: contain;
+        padding: 10px;
+        background: #f6f4ee;
+    }
+    .card-body { padding: 16px; }
+    .badge {
+        display: inline-block;
+        padding: 4px 10px;
+        border-radius: 999px;
+        font-size: 0.78rem;
+        font-weight: 700;
+        background: #d8f3dc;
+        color: #1b4332;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<section class="hero-box">
+    <h1>Give Your Unused Things a Second Life.</h1>
+    <p>{{ site_tagline }}</p>
+    <div class="stats-row">
+        <div class="stat-pill">Active Items: {{ total_items }}</div>
+        <div class="stat-pill">Community Donations: {{ donated_count }}</div>
+    </div>
+    <div style="margin-top: 20px;">
+        <a href="{% url 'template_add_item' %}" class="dtl-btn dtl-btn-secondary">+ List an Item (ModelForm)</a>
+    </div>
+</section>
+
+<section>
+    <h2>Browse Categories</h2>
+    <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:28px;">
+        {% for cat in categories %}
+            <span class="badge">{{ cat }}</span>
+        {% endfor %}
+    </div>
+</section>
+
+<section>
+    <h2>Recently Listed Items</h2>
+    <div class="grid">
+        {% for item in recent_items %}
+            <article class="card">
+                {% if item.image %}
+                    <img src="{{ item.image.url }}" alt="{{ item.title }}">
+                {% endif %}
+                <div class="card-body">
+                    <span class="badge">{{ item.listing_type }}</span>
+                    <span class="badge">{{ item.category }}</span>
+                    <h3 style="margin: 10px 0 6px;">{{ item.title }}</h3>
+                    <p style="margin: 0 0 10px; color: #4b5563; font-size: 0.92rem;">
+                        {{ item.description|truncatewords:16 }}
+                    </p>
+                    {% if item.listing_type == 'Sell' %}
+                        <strong>Price: ₹{{ item.price }}</strong>
+                    {% else %}
+                        <strong>{{ item.listing_type }} · Free</strong>
+                    {% endif %}
+                    <p style="margin: 8px 0 0; font-size: 0.85rem; color: #6b7280;">
+                        Condition: {{ item.condition }} · {{ item.location }}
+                    </p>
+                </div>
+            </article>
+        {% empty %}
+            <p>No items are currently available. Be the first to list one!</p>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

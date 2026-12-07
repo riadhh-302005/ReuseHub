@@ -1,0 +1,21 @@
+{% extends "marketplace/base.html" %}
+{% comment %}
+marketplace/templates/marketplace/login.html
+Purpose: Django template login page for testing template-based @login_required routes.
+{% endcomment %}
+
+{% block title %}Sign In — ReuseHub{% endblock %}
+
+{% block content %}
+<div style="background:#fff; padding:28px; border-radius:18px; max-width:440px; margin:0 auto; border:1px solid #e5e7eb;">
+    <h1 style="margin-top:0; color:#1b4332;">Sign In to ReuseHub</h1>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="dtl-btn">Sign In</button>
+    </form>
+    <p style="font-size:0.9rem; color:#6b7280; margin-top:16px;">
+        Demo account: <code>demo_user</code> / <code>ReuseHub123!</code>
+    </p>
+</div>
+{% endblock %}

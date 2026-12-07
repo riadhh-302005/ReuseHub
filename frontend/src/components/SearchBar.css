@@ -1,0 +1,54 @@
+/**
+ * frontend/src/components/SearchBar.css
+ * Purpose: Styling for the reusable SearchBar component.
+ */
+
+.searchbar-box {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  background-color: var(--white);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-pill);
+  padding: 0 16px;
+  transition: var(--transition);
+}
+
+.searchbar-box:focus-within {
+  border-color: var(--forest-700);
+  box-shadow: 0 0 0 3px rgba(82, 183, 136, 0.18);
+}
+
+.searchbar-icon {
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+
+.searchbar-box input {
+  width: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  padding: 12px 10px;
+  font-size: 0.95rem;
+  color: var(--text-main);
+}
+
+.searchbar-clear {
+  border: none;
+  background: var(--cream-200);
+  color: var(--text-muted);
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.searchbar-clear:hover {
+  background: var(--sage-100);
+  color: var(--forest-900);
+}

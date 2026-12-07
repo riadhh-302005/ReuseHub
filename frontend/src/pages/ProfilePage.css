@@ -1,0 +1,114 @@
+/**
+ * frontend/src/pages/ProfilePage.css
+ * Purpose: Layout and styling for the user Profile page.
+ */
+
+.profile-layout {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: 28px;
+  align-items: start;
+}
+
+.profile-summary-card,
+.profile-form-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 28px;
+  box-shadow: var(--shadow-sm);
+}
+
+.profile-summary-card {
+  text-align: center;
+}
+
+.profile-avatar {
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--forest-800), var(--sage-500));
+  color: var(--white);
+  font-size: 1.9rem;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 14px;
+}
+
+.profile-summary-card h2 {
+  margin: 0 0 4px;
+  font-size: 1.4rem;
+}
+
+.profile-handle {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+.profile-joined {
+  margin: 6px 0 20px;
+  font-size: 0.84rem;
+  color: var(--text-light);
+}
+
+.profile-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  padding: 14px 8px;
+  background: var(--cream-100);
+  border-radius: var(--radius-md);
+  margin-bottom: 20px;
+}
+
+.profile-stats strong {
+  display: block;
+  font-size: 1.25rem;
+  color: var(--forest-900);
+}
+
+.profile-stats span {
+  font-size: 0.74rem;
+  color: var(--text-muted);
+}
+
+.profile-side-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.profile-form-card h1 {
+  margin: 0 0 10px;
+  font-size: 1.9rem;
+}
+
+.profile-privacy-banner {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  background: var(--sage-50);
+  color: var(--forest-800);
+  font-size: 0.86rem;
+  margin: 0 0 22px;
+}
+
+.profile-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.profile-form .btn {
+  align-self: flex-start;
+}
+
+@media (max-width: 860px) {
+  .profile-layout {
+    grid-template-columns: 1fr;
+  }
+}

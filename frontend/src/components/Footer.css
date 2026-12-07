@@ -1,0 +1,88 @@
+/**
+ * frontend/src/components/Footer.css
+ * Purpose: Styling for the ReuseHub Footer component.
+ */
+
+.footer-wrapper {
+  background-color: var(--forest-900);
+  color: #dbe8e0;
+  margin-top: auto;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr 1fr;
+  gap: 36px;
+  padding: 52px 24px 40px;
+}
+
+.footer-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--white);
+  margin-bottom: 12px;
+}
+
+.footer-tagline {
+  margin: 0;
+  font-size: 0.92rem;
+  color: #b7cfc1;
+  max-width: 300px;
+}
+
+.footer-wrapper h4 {
+  margin: 0 0 14px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--white);
+}
+
+.footer-wrapper ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.footer-wrapper li a {
+  font-size: 0.9rem;
+  color: #b7cfc1;
+  transition: var(--transition);
+}
+
+.footer-wrapper li a:hover {
+  color: var(--white);
+}
+
+.footer-bottom {
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  padding: 18px 0;
+  font-size: 0.85rem;
+  color: #9ec0ae;
+}
+
+.footer-bottom-inner {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+@media (max-width: 900px) {
+  .footer-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .footer-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+}

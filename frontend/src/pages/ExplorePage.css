@@ -1,0 +1,140 @@
+/**
+ * frontend/src/pages/ExplorePage.css
+ * Purpose: Styles for the Explore Items search bar, filter pills, sort dropdown, and grid.
+ */
+
+.explore-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+}
+
+.explore-header h1 {
+  margin: 0 0 6px;
+  font-size: clamp(1.8rem, 3.2vw, 2.5rem);
+}
+
+.explore-header p {
+  margin: 0;
+  color: var(--text-muted);
+}
+
+.explore-count span {
+  display: inline-block;
+  padding: 7px 14px;
+  border-radius: var(--radius-pill);
+  background: var(--sage-100);
+  color: var(--forest-800);
+  font-weight: 700;
+  font-size: 0.88rem;
+}
+
+.explore-toolbar {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  margin-bottom: 18px;
+  flex-wrap: wrap;
+}
+
+.explore-search-wrap {
+  flex: 1;
+  min-width: 260px;
+}
+
+.explore-sort-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--white);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-pill);
+  padding: 8px 16px;
+  color: var(--forest-800);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.explore-sort-wrap select {
+  border: none;
+  outline: none;
+  background: transparent;
+  font-weight: 700;
+  color: var(--text-main);
+  cursor: pointer;
+}
+
+.filters-panel {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 18px 20px;
+  margin-bottom: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.filter-group {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.filter-label {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  min-width: 96px;
+}
+
+.filter-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.filter-pill {
+  border: 1px solid var(--border);
+  background: var(--cream-100);
+  color: var(--text-main);
+  padding: 6px 14px;
+  border-radius: var(--radius-pill);
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.filter-pill:hover {
+  border-color: var(--sage-500);
+  background: var(--sage-50);
+}
+
+.filter-pill.active {
+  background: var(--forest-800);
+  color: var(--white);
+  border-color: var(--forest-800);
+}
+
+.explore-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+@media (max-width: 960px) {
+  .explore-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .explore-grid {
+    grid-template-columns: 1fr;
+  }
+}

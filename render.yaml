@@ -1,0 +1,21 @@
+# render.yaml — One-click Blueprint for deploying ReuseHub (Django + React) on Render
+services:
+  - type: web
+    name: reusehub
+    runtime: python
+    plan: free
+    buildCommand: "./build.sh"
+    startCommand: "cd backend && gunicorn reusehub.wsgi:application --bind 0.0.0.0:$PORT"
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.13.4"
+      - key: NODE_VERSION
+        value: "20.20.2"
+      - key: DJANGO_DEBUG
+        value: "False"
+      - key: SERVE_REACT_BUILD
+        value: "True"
+      - key: DJANGO_SECRET_KEY
+        generateValue: true
+      - key: DJANGO_ALLOWED_HOSTS
+        value: ".onrender.com,localhost,127.0.0.1"
