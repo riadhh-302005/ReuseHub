@@ -36,7 +36,6 @@ ReuseHub/
 │       ├── context/AuthContext.jsx   # Session auth state
 │       ├── components/               # Navbar, Footer, ProductCard, CategoryCard, SearchBar, ProtectedRoute
 │       └── pages/                    # Home, Explore, ProductDetails, AddItem, EditItem, MyListings, Auth, Profile, About
-├── DJANGO_CONCEPTS.md                # Maps the 6 Django syllabus units to exact project files
 └── README.md
 ```
 
@@ -83,19 +82,6 @@ Use these seeded credentials on the **Login** page (or register your own account
 - **Password:** `ReuseHub123!`
 
 *(Second seeded community user: `ananya_eco` (`Ananya Iyer`) / `ReuseHub123!`)*
-
----
-
-## How CSRF & Session Authentication Work Between React & Django
-
-1. In `backend/reusehub/settings.py`:
-   - `CORS_ALLOW_CREDENTIALS = True` allows the browser to send cookies across ports (`5173` → `8000`).
-   - `CORS_ALLOWED_ORIGINS` and `CSRF_TRUSTED_ORIGINS` whitelist `http://localhost:5173` and `http://127.0.0.1:5173`.
-   - `CSRF_COOKIE_HTTPONLY = False` allows Axios in JavaScript to read the `csrftoken` cookie.
-2. In `frontend/src/api/axiosClient.js`:
-   - `withCredentials: true` ensures the `sessionid` and `csrftoken` cookies are included on every call.
-   - An Axios request interceptor automatically reads `csrftoken` (fetching `/api/csrf/` first if needed) and sets the `X-CSRFToken` header on every `POST`, `PUT`, `PATCH`, and `DELETE` request.
-3. All protected routes (`Add Item`, `Edit Item`, `My Listings`, `Profile`) check session auth both in React (`ProtectedRoute.jsx`) and in Django (`@api_login_required` + owner authorization checks).
 
 ---
 
