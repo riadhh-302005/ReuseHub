@@ -4,7 +4,7 @@ set -o errexit
 
 # 1. Build the React frontend bundle
 cd frontend
-npm install
+npm install --include=dev
 npm run build
 cd ..
 
